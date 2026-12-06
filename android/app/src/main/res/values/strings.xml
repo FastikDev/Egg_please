@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Egg Please</string>
+    <string name="title_activity_main">Egg Please</string>
+    <string name="package_name">com.eggplease.game</string>
+    <string name="custom_url_scheme">com.eggplease.game</string>
+</resources>
