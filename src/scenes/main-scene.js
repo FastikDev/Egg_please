@@ -64,7 +64,6 @@ export class MainScene extends Phaser.Scene {
           .setInteractive({ useHandCursor: true });
 
         openMenu.on('pointerdown', () => {
-            lightVibration();
             playBtn.setVisible(true);
             playText.setVisible(true);
             shine.setVisible(false);
@@ -116,6 +115,7 @@ this.tweens.add({
 });
 
         playBtn.on('pointerdown', () => {
+            lightVibration();
             this.time.delayedCall(100, () => {
                 this.menuMusic.stop();
             this.scene.start(SCENE_KEYS.GAME_SCENE, {
