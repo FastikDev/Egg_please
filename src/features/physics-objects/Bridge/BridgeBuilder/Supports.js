@@ -9,7 +9,7 @@ export class Supports {
     }
 
     create() {
-        const supportOffset = 150 * this.scale / 2;
+        const supportOffset = 500 * this.scale / 2;
 
         this.scene.add.image(
             this.startX - supportOffset,

@@ -6,6 +6,7 @@ import { RESULT_CONFUG } from "../config/resultConfig.js";
 import { revealEggTransmition } from '../utils/effects.js';
 import { createCoinUi } from '../features/gameUi/coinUi.js';
 import { setupAdaptiveCamera } from '../utils/adapriveCamera.js';
+import { lightVibration } from '../utils/haptic.js';
 
 export class ResultScene extends Phaser.Scene {
     constructor() {
@@ -119,7 +120,7 @@ export class ResultScene extends Phaser.Scene {
     }
 
     handleHome() {
-        
+        lightVibration();
         this.time.delayedCall(100, () => {
             this.scene.start(SCENE_KEYS.MAIN_SCENE, {
                 eggTransition: true
@@ -128,6 +129,7 @@ export class ResultScene extends Phaser.Scene {
     }
 
     handleRestart() {
+        lightVibration();
         this.time.delayedCall(100, () => {
             this.scene.stop(SCENE_KEYS.RESULT_SCENE);
             this.scene.stop(SCENE_KEYS.GAME_SCENE);
@@ -136,6 +138,7 @@ export class ResultScene extends Phaser.Scene {
     }
 
     handleNext() {
+        lightVibration();
         console.log('NEXT')
     }
 

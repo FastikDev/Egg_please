@@ -1,15 +1,16 @@
 export class Acnchors {
-    constructor(scene, planks, widths, startX, endX, centerY) {
+    constructor(scene, planks, widths, startX, endX, centerY, offseetY = 0) {
         this.scene = scene;
         this.planks = planks;
         this.widths = widths;
         this.startX = startX;
         this.endX = endX;
         this.centerY = centerY
+        this.offsetY = offseetY;
     }
 
     create() {
-        const ropeLength = 26;
+        const ropeLength = Math.hypot(26, this.offsetY);
 
         const leftAnchorX = this.startX - ropeLength;
         const rightAnchorX = this.endX + ropeLength;

@@ -1,7 +1,8 @@
 import { handleEnergy, damageEgg, handleDead } from "./damage.js";
+import { lightVibration, successVibration } from "./haptic.js";
 import { teleport } from "./teleport.js";
 
-export const handleWallCollision = (player) => {
+export const handleWallCollision = (player, stoneSound, teleportSound) => {
         player.scene.matter.world.on('collisionstart', (event) => {
             if (player.isDead) return;
 
@@ -10,6 +11,7 @@ export const handleWallCollision = (player) => {
                 const isWall = bodyA.label === 'wall' || bodyB.label === 'wall';
 
                 if (!isPlayer || !isWall) return;
+                player.scene.sound.play(stoneSound);
 
                 const { x, y } = collision.normal;
 
@@ -18,10 +20,10 @@ export const handleWallCollision = (player) => {
                 const energy = handleEnergy(player, collision.normal);
 
                 if (energy > 10) {
+                    lightVibration();
                     damageEgg(player)
-                    if (!player.isDead) {
-                        teleport(player);
-                    }
+                    if (player.damage >= 4 || player.isDead) return;
+                    teleport(player, teleportSound);
                 } 
                 
                 if (energy >= 250) {
@@ -46,6 +48,7 @@ export const handleWallCollision = (player) => {
                 if (!isPlayer) return;
 
                 coin.collected = true;
+                lightVibration();
                 onCollect(coin)
             })
         })
@@ -86,6 +89,11 @@ export const handleFinish = (key, scene, player) => {
 
         if (!isPlayer || !isFinish) return;
 
+        successVibration();
+
+        scene.matter.world.off('collisionend', handleFinish);
+
+        scene.sound.stopAll();
         scene.cameras.main.filters.internal.addBlur(0, 2, 2, 1);
 
         scene.scene.launch(key, {
@@ -95,3 +103,66 @@ export const handleFinish = (key, scene, player) => {
     })
   })
 }
+
+export const handlePlanksCollision = (scene, player, planks) => {
+    const world = scene.matter.world;
+    const playerBody = player.sprite.body;
+    const activeContacts = new Map();
+
+    const onCollisionStart = (event) => {
+        event.pairs.forEach(({ bodyA, bodyB}) => {
+            if (bodyA !== playerBody && bodyB !== playerBody) return;
+
+            const otherBody = bodyA === playerBody ? bodyB : bodyA;
+            const plank = planks.find(({ body }) => body === otherBody);
+
+            if (!plank) return;
+
+            const contacts = activeContacts.get(plank) ?? 0;
+
+            activeContacts.set(plank, contacts + 1);
+
+            if (contacts === 0) {
+                plank.rollSound.play()
+            }
+        })
+    }
+    const onCollisionEnd = (event) => {
+        event.pairs.forEach(({ bodyA, bodyB}) => {
+             if (bodyA !== playerBody && bodyB !== playerBody) return;
+
+            const otherBody = bodyA === playerBody ? bodyB : bodyA;
+            const plank = planks.find(({ body }) => body === otherBody);
+            
+            if (!plank) return;
+
+            const contacts = activeContacts.get(plank) ?? 0;
+            const nextContacts = Math.max(0, contacts - 1);
+
+            if (nextContacts === 0) {
+                activeContacts.delete(plank);
+                plank.rollSound.stop()
+            } else {
+                activeContacts.set(plank, nextContacts)
+            }
+        })
+    }
+    const cleanup = () => {
+        if (world) {
+          world.off('collisionstart', onCollisionStart);
+          world.off('collisionend', onCollisionEnd);
+        }
+        planks.forEach(({ rollSound }) => {
+            rollSound.stop();
+            rollSound.destroy();
+        })
+        activeContacts.clear()
+    }
+
+    world.on('collisionstart', onCollisionStart);
+    world.on('collisionend', onCollisionEnd);
+
+    scene.events.once('shutdown', cleanup);
+}
+
+

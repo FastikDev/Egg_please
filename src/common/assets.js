@@ -13,11 +13,13 @@ export const ATLAS_KEYS = Object.freeze({
     MENU: 'MENU',
     PLAYER: 'PLAYER',
     HEART: 'HEART',
-    FINGER: 'FINGER'
+    FINGER: 'FINGER',
+    DUST: 'DUST',
 });
 
 export const SOUNDS_KEYS = Object.freeze({
   MENU: 'MENU',
+  GAME: 'GAME',
   DEATH: 'DEATH',
   SPRING: 'SPRING',
   COIN: 'COIN',
@@ -25,7 +27,14 @@ export const SOUNDS_KEYS = Object.freeze({
   VIKTORY: 'VIKTORY',
   HEART: 'HEART',
   BUTTON: 'BUTTON',
-  ACTIVATED: 'ACTIVATED'
+  ACTIVATED: 'ACTIVATED',
+  DEACTIVATED: 'DEACTIVATED',
+  TELEPORT: 'TELEPORT',
+  STONE: 'STONE',
+  TRANSITION: 'TRANSITION',
+  PLANK: 'PLANK',
+  SPEED: 'SPEED',
+  LANDING: 'LANDING'
 })
 
 export const IMAGE_ASSETS = [
@@ -86,6 +95,11 @@ export const ATLAS_LIST = [
         key: ATLAS_KEYS.FINGER,
         path: 'assets/finger/finger.png',
         json: 'assets/finger/finger.json'
+    },
+    {
+        key: ATLAS_KEYS.DUST,
+        path: 'assets/effects/dust/dust.png',
+        json: 'assets/effects/dust/dust.json'
     }
 ];
 
@@ -125,5 +139,37 @@ export const SOUNDS_ASSETS = [
     {
         key: SOUNDS_KEYS.ACTIVATED,
         path: 'assets/sounds/activated.mp3'
+    },
+    {
+        key: SOUNDS_KEYS.DEACTIVATED,
+        path: 'assets/sounds/deactivated.mp3'
+    },
+    {
+        key: SOUNDS_KEYS.STONE,
+        path: 'assets/sounds/stone.mp3'
+    },
+    {
+        key: SOUNDS_KEYS.TELEPORT,
+        path: 'assets/sounds/teleport.mp3'
+    },
+    {
+        key: SOUNDS_KEYS.TRANSITION,
+        path: 'assets/sounds/transition.mp3'
+    },
+    {
+        key: SOUNDS_KEYS.PLANK,
+        path: 'assets/sounds/plank.mp3'
+    },
+    {
+        key: SOUNDS_KEYS.GAME,
+        path: 'assets/sounds/gameTheme.mp3'
+    },
+    {
+        key: SOUNDS_KEYS.SPEED,
+        path: 'assets/sounds/dust_speed.mp3'
+    },
+    {
+        key: SOUNDS_KEYS.LANDING,
+        path: 'assets/sounds/dust_landing.mp3'
     }
 ]

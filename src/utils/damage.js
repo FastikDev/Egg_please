@@ -1,6 +1,7 @@
 import Phaser from '../lib/phaser.js'
 import { SOUNDS_KEYS } from '../common/assets.js'
 import { ANIMATIONS } from '../config/animationConfig.js'
+import { heavyVibration } from './haptic.js';
 
 export const handleEnergy = (player, collision) => {
     const { x, y } = player.sprite.body.velocity;
@@ -13,7 +14,6 @@ export const damageEgg = (player) => {
     if (player.isDead) return;
 
     player.damage++;
-    console.log('Damage: ', player.damage)
     player.callbacks.onDamage?.(player.damage);
 
     if (player.damage >= 4) {
@@ -29,6 +29,8 @@ export const damageEgg = (player) => {
 
 export const handleDead = (player) => {
     if (player.isDead) return;
+
+    heavyVibration();
 
     player.sprite.setVelocity(0, 0)
     player.sprite.setAngularVelocity(0)

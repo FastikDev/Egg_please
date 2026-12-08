@@ -54,5 +54,23 @@ export const ANIMATIONS = {
         end: 9,
         frameRate: 12,
         repeat: 0
+    },
+    speed_dust: {
+        key: 'speed_dust',
+        atlas: ATLAS_KEYS.DUST,
+        prefix: 'dust_',
+        start: 1,
+        end: 7,
+        frameRate: 10,
+        repeat: -1
+    },
+    lend_dust: {
+        key: 'lending_dust',
+        atlas: ATLAS_KEYS.DUST,
+        prefix: 'dust_',
+        start: 8,
+        end: 15,
+        frameRate: 10,
+        repeat: 0
     }
 }

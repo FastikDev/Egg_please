@@ -1,5 +1,6 @@
 import Phaser from '../../lib/phaser.js'
 import { ATLAS_KEYS, SOUNDS_KEYS } from '../../common/assets.js';
+import { mediumVibration } from '../../utils/haptic.js';
 
 export class Spring {
     constructor(scene, player, hints, animations, config, tutorialState) {
@@ -48,7 +49,7 @@ export class Spring {
 
             this.hints.hide('spring');
 
-            if(this.mechanism.frame.name === 'spring_2') {
+            if(this.mechanism.frame.name === 'spring_1') {
                 this.scene.sound.play(SOUNDS_KEYS.ACTIVATED)
             }
 
@@ -56,6 +57,7 @@ export class Spring {
             this.mechanism.setFrame('spring_2');
 
             this.scene.time.delayedCall(3000, () => {
+                this.scene.sound.play(SOUNDS_KEYS.DEACTIVATED);
                 this.scene.matter.world.remove(this.body);
                 this.mechanism.setFrame('spring_1');
             });
@@ -65,11 +67,10 @@ export class Spring {
     }
 
     activate() {
-        console.log('active')
         if (this.springActive) return;
 
         this.springActive = true;
-
+        mediumVibration();
         this.mechanism.play(this.animations.spring.key, true);
         this.scene.sound.play(SOUNDS_KEYS.SPRING);
 

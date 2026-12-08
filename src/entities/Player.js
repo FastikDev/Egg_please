@@ -1,7 +1,8 @@
 import Phaser from '../lib/phaser.js'
-import { ATLAS_KEYS } from "../common/assets.js";
+import { ATLAS_KEYS, SOUNDS_KEYS } from "../common/assets.js";
 import { ANIMATIONS } from "../config/animationConfig.js";
 import { handleWallCollision } from '../utils/collisions.js';
+import { DustEffects } from './effects/DustEffects.js';
 
 export class Player {
     constructor(scene, position, callbacks = {}) {
@@ -23,7 +24,9 @@ export class Player {
         this.createBody();
         this.setPhysics();
         this.setControls();
-        handleWallCollision(this)
+        handleWallCollision(this, SOUNDS_KEYS.STONE, SOUNDS_KEYS.TELEPORT);
+
+        this.dustEffects = new DustEffects(scene, this, this.animations);
     }
 
     createBody() {
@@ -71,5 +74,10 @@ export class Player {
       this.sprite.setVelocityX(this.windSpeed);
       this.sprite.setAngularVelocity(0.15);
     })
+    }
+
+    destroy() {
+        this.dustEffects?.destroy();
+        this.sprite.destroy();
     }
 }

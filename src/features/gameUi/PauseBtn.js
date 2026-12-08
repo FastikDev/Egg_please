@@ -30,6 +30,7 @@ export class PauseBtn {
     })
 
     this.pauseBtn.on('pointerdown', () => {
+      lightVibration();
         this.isPaused =! this.isPaused;
 
       if (this.isPaused) {

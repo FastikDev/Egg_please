@@ -4,6 +4,7 @@ import { SOUNDS_KEYS, ASSETS_KEYS, ATLAS_KEYS } from '../common/assets.js';
 import { revealEggTransmition } from '../utils/effects.js';
 import { addButtonEffect } from '../utils/buttonAnimation.js';
 import { setupAdaptiveCamera } from '../utils/adapriveCamera.js';
+import { lightVibration } from '../utils/haptic.js';
 
 export class MainScene extends Phaser.Scene {
     constructor () {
@@ -63,6 +64,7 @@ export class MainScene extends Phaser.Scene {
           .setInteractive({ useHandCursor: true });
 
         openMenu.on('pointerdown', () => {
+            lightVibration();
             playBtn.setVisible(true);
             playText.setVisible(true);
             shine.setVisible(false);

@@ -1,37 +1,30 @@
 export class Planks {
-    constructor(scene, config, atlas) {
+    constructor(scene, config, atlas, soundKey, offseetY) {
         this.scene = scene;
         this.config = config;
         this.atlas = atlas;
+        this.soundKey = soundKey;
+        this.offsetY = offseetY;
     }
 
     create() {
         const { x: centerX, y: centerY, scale} = this.config;
 
-        const frames = [
-            { name: 'plank_1', width: 322 },
-            { name: 'plank_2', width: 299 },
-            { name: 'plank_3', width: 320 },
-            { name: 'plank_4', width: 301 },
-            { name: 'plank_5', width: 332 }
-        ];
-
-        const widths = frames.map(({ width }) => width * scale);
-        const bridgeWidth = widths.reduce((sum, width) => sum + width, 0);
+        const plankWidth = 300 * scale;
+        const plankCount = 5;
+        const bridgeWidth = plankWidth * plankCount;
 
         const startX = centerX - bridgeWidth / 2;
         const endX = centerX + bridgeWidth / 2;
 
-        const planks = frames.map(({ name }, index) => {
-            const previousWidth = widths.slice(0, index)
-                .reduce((sum, width) => sum + width, 0);
-            const x = startX + previousWidth + widths[index] / 2;
+        const planks = Array.from({ length: plankCount }, (_, index) => {
+            const x = startX + plankWidth * index + plankWidth / 2;
 
             const plank = this.scene.matter.add.sprite(
                 x,
-                centerY,
+                centerY + this.offsetY,
                 this.atlas,
-                name
+                'plank'
             );
             plank.setScale(scale);
             plank.setFriction(0.02);
@@ -39,6 +32,11 @@ export class Planks {
             plank.setMass(0.2);
             plank.setFixedRotation(false);
             plank.setCollisionGroup(-1);
+
+            plank.rollSound = this.scene.sound.add(this.soundKey, {
+                loop: true,
+                volume: 0.6
+            })
 
             return plank;
         })
@@ -48,17 +46,18 @@ export class Planks {
                 planks[index].body,
                 plank.body,
                 0,
-                0.07,
+                0.1,
                 {
-                    pointA: { x: widths[index] / 2, y: 0 },
-                    pointB: { x: -widths[index + 1] / 2, y: 0 },
-                    damping: 0.02
+                    pointA: { x: plankWidth / 2, y: 0 },
+                    pointB: { x: -plankWidth / 2, y: 0 },
+                    damping: 0.1
                 }
             );
         });
+
         return {
             planks,
-            widths,
+            widths: Array(plankCount).fill(plankWidth),
             startX,
             endX
         }

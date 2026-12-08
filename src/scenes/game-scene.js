@@ -9,6 +9,7 @@ import { setupAdaptiveCamera } from '../utils/adapriveCamera.js';
 import { revealEggTransmition } from '../utils/effects.js';
 import { LEVELS_CONFIG } from '../config/levelsConfig.js';
 import { ANIMATIONS } from '../config/animationConfig.js';
+import { SOUNDS_KEYS } from '../common/assets.js';
 
 export class GameScene extends Phaser.Scene {
   constructor() {
@@ -28,6 +29,15 @@ export class GameScene extends Phaser.Scene {
    
 
     const levelConfig = LEVELS_CONFIG.find(({ levelKey }) => levelKey === this.levelKey);
+
+    if (!this.sound.get(SOUNDS_KEYS.GAME)) {
+      this.gameMusic = this.sound.add(SOUNDS_KEYS.GAME), {
+        loop: true,
+        volume: 0.3
+      }
+
+      this.gameMusic.play();
+  }
 
     this.animations = ANIMATIONS;
     addAnimation(this, this.animations);
@@ -55,6 +65,7 @@ export class GameScene extends Phaser.Scene {
       onPlayerDeath: () => {
         this.cameras.main.filters.internal.addBlur(0, 2, 2, 1);
         this.scene.pause();
+        this.sound.stopAll();
         this.scene.launch(SCENE_KEYS.RESULT_SCENE, {
           type: 'lose',
           eggTransition: true
@@ -62,6 +73,10 @@ export class GameScene extends Phaser.Scene {
       },
       resultSceneKey: SCENE_KEYS.RESULT_SCENE
     });
+
+    this.events.once('shutdown', () => {
+      this.level?.destroy();
+    })
 
     if (this.showEggTransition) {
       revealEggTransmition(this);

@@ -4,6 +4,7 @@ import { Player } from '../entities/Player.js';
 import { Mechanisms } from '../features/mechanisms/Mechanisms.js';
 import { Bridge } from '../features/physics-objects/Bridge/Bridge.js';
 import { handleCoinCollision, handleFinish } from '../utils/collisions.js';
+import { lightVibration } from '../utils/haptic.js';
 
  const TILED_SCALE = 0.25
 
@@ -21,7 +22,10 @@ export default class Levels {
         this.spawnPosition = this.getStartPosition();
 
         this.player = new Player(this.scene, this.spawnPosition, {
-            onTap: () => hints.hide('egg'),
+            onTap: () => {
+                lightVibration();
+                hints.hide('egg')
+            },
             onDamage: (damage) => gameUi.hearts.updateHeartUi(damage),
             onDeath: onPlayerDeath
         });
@@ -49,7 +53,7 @@ export default class Levels {
 
         this.physicsObject = this.config.physics.map(({ key, ...config}) => {
             if (key === 'bridge') {
-                return new Bridge(this.scene, config).create();
+                return new Bridge(this.scene, config, this.player).create();
             }
         });
 
@@ -94,5 +98,9 @@ export default class Levels {
 
     update() {
         this.physicsObject.forEach(object => object?.update())
+    }
+
+    destroy() {
+        this.player?.destroy();
     }
 }
