@@ -15,6 +15,7 @@ export const ATLAS_KEYS = Object.freeze({
     HEART: 'HEART',
     FINGER: 'FINGER',
     DUST: 'DUST',
+    SETTING: 'SETTING',
 });
 
 export const SOUNDS_KEYS = Object.freeze({
@@ -34,7 +35,8 @@ export const SOUNDS_KEYS = Object.freeze({
   TRANSITION: 'TRANSITION',
   PLANK: 'PLANK',
   SPEED: 'SPEED',
-  LANDING: 'LANDING'
+  LANDING: 'LANDING',
+  TOGGLE: 'TOGGLE',
 })
 
 export const IMAGE_ASSETS = [
@@ -90,6 +92,11 @@ export const ATLAS_LIST = [
         key: ATLAS_KEYS.MENU,
         path: 'assets/menu/menu.png',
         json: 'assets/menu/menu.json'
+    },
+    {
+        key: ATLAS_KEYS.SETTING,
+        path: 'assets/menu/settings.png',
+        json: 'assets/menu/settings.json'
     },
     {
         key: ATLAS_KEYS.FINGER,
@@ -171,5 +178,9 @@ export const SOUNDS_ASSETS = [
     {
         key: SOUNDS_KEYS.LANDING,
         path: 'assets/sounds/dust_landing.mp3'
+    },
+    {
+        key: SOUNDS_KEYS.TOGGLE,
+        path: 'assets/sounds/toggle.mp3'
     }
 ]

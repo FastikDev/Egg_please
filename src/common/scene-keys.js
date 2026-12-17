@@ -3,4 +3,5 @@ export const SCENE_KEYS = Object.freeze({
   GAME_SCENE: 'GAME_SCENE',
   RESULT_SCENE: 'RESULT_SCENE',
   MAIN_SCENE: 'MAIN_SCENE',
+  SETTING: 'SETTING'
 })

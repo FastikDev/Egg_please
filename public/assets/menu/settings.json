@@ -1,0 +1,159 @@
+
+{
+  "frames": {
+    "icon_music_full": {
+      "frame": { "x": 429, "y": 480, "w": 138, "h": 106 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 138, "h": 106 },
+      "sourceSize": { "w": 138, "h": 106 }
+    },
+    "icon_music_light": {
+      "frame": { "x": 549, "y": 1208, "w": 121, "h": 100 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 121, "h": 100 },
+      "sourceSize": { "w": 121, "h": 100 }
+    },
+    "icon_music_medium": {
+      "frame": { "x": 549, "y": 881, "w": 126, "h": 100 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 126, "h": 100 },
+      "sourceSize": { "w": 126, "h": 100 }
+    },
+    "icon_sound_off": {
+      "frame": { "x": 676, "y": 881, "w": 99, "h": 100 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 99, "h": 100 },
+      "sourceSize": { "w": 99, "h": 100 }
+    },
+    "setting_head": {
+      "frame": { "x": 0, "y": 994, "w": 670, "h": 213 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 670, "h": 213 },
+      "sourceSize": { "w": 670, "h": 213 }
+    },
+    "setting_notification": {
+      "frame": { "x": 0, "y": 0, "w": 630, "h": 140 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 630, "h": 140 },
+      "sourceSize": { "w": 630, "h": 140 }
+    },
+    "ui_btn_back": {
+      "frame": { "x": 631, "y": 480, "w": 140, "h": 128 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 140, "h": 128 },
+      "sourceSize": { "w": 140, "h": 128 }
+    },
+    "ui_btn_done": {
+      "frame": { "x": 279, "y": 638, "w": 338, "h": 129 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 338, "h": 129 },
+      "sourceSize": { "w": 338, "h": 129 }
+    },
+    "ui_btn_haptic_off": {
+      "frame": { "x": 316, "y": 480, "w": 112, "h": 156 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 112, "h": 156 },
+      "sourceSize": { "w": 112, "h": 156 }
+    },
+    "ui_btn_haptic_on": {
+      "frame": { "x": 631, "y": 161, "w": 117, "h": 157 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 117, "h": 157 },
+      "sourceSize": { "w": 117, "h": 157 }
+    },
+    "ui_btn_music_off": {
+      "frame": { "x": 631, "y": 319, "w": 134, "h": 160 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 134, "h": 160 },
+      "sourceSize": { "w": 134, "h": 160 }
+    },
+    "ui_btn_music_on": {
+      "frame": { "x": 631, "y": 0, "w": 146, "h": 160 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 146, "h": 160 },
+      "sourceSize": { "w": 146, "h": 160 }
+    },
+    "ui_btn_replace": {
+      "frame": { "x": 0, "y": 638, "w": 278, "h": 129 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 278, "h": 129 },
+      "sourceSize": { "w": 278, "h": 129 }
+    },
+    "ui_btn_sound_off": {
+      "frame": { "x": 158, "y": 480, "w": 157, "h": 157 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 157, "h": 157 },
+      "sourceSize": { "w": 157, "h": 157 }
+    },
+    "ui_btn_sound_on": {
+      "frame": { "x": 0, "y": 480, "w": 157, "h": 157 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 157, "h": 157 },
+      "sourceSize": { "w": 157, "h": 157 }
+    },
+    "ui_haptic_off": {
+      "frame": { "x": 0, "y": 768, "w": 548, "h": 112 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 548, "h": 112 },
+      "sourceSize": { "w": 548, "h": 112 }
+    },
+    "ui_haptic_on": {
+      "frame": { "x": 0, "y": 881, "w": 548, "h": 112 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 548, "h": 112 },
+      "sourceSize": { "w": 548, "h": 112 }
+    },
+    "ui_music_off": {
+      "frame": { "x": 0, "y": 254, "w": 548, "h": 112 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 548, "h": 112 },
+      "sourceSize": { "w": 548, "h": 112 }
+    },
+    "ui_music_on": {
+      "frame": { "x": 0, "y": 367, "w": 548, "h": 112 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 548, "h": 112 },
+      "sourceSize": { "w": 548, "h": 112 }
+    },
+    "ui_sound_off": {
+      "frame": { "x": 0, "y": 1208, "w": 548, "h": 112 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 548, "h": 112 },
+      "sourceSize": { "w": 548, "h": 112 }
+    },
+    "ui_sound_on": {
+      "frame": { "x": 0, "y": 141, "w": 548, "h": 112 },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 548, "h": 112 },
+      "sourceSize": { "w": 548, "h": 112 }
+    }
+  },
+  "meta": {
+    "app": "https://www.leshylabs.com/apps/sstool/",
+    "version": "Leshy SpriteSheet Tool v0.9.1",
+    "image": "settings.png",
+    "size": { "w": 777, "h": 1320 },
+    "scale": 1
+  }
+}

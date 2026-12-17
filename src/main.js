@@ -4,6 +4,7 @@ import { PreloadScene } from './scenes/preload-scene.js';
 import { GameScene } from './scenes/game-scene.js';
 import { ResultScene } from './scenes/result-scene.js';
 import { MainScene } from './scenes/main-scene.js';
+import { SettingsScene } from './scenes/setting-scene.js';
 
 const gameConfig = {
   type: Phaser.WEBGL,
@@ -36,5 +37,6 @@ const game = new Phaser.Game(gameConfig);
 game.scene.add(SCENE_KEYS.PRELOAD_SCENE, PreloadScene);
 game.scene.add(SCENE_KEYS.GAME_SCENE, GameScene);
 game.scene.add(SCENE_KEYS.RESULT_SCENE, ResultScene);
-game.scene.add(SCENE_KEYS.MAIN_SCENE, MainScene)
+game.scene.add(SCENE_KEYS.MAIN_SCENE, MainScene);
+game.scene.add(SCENE_KEYS.SETTING, SettingsScene);
 game.scene.start(SCENE_KEYS.PRELOAD_SCENE);

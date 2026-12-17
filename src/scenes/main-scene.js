@@ -59,6 +59,28 @@ export class MainScene extends Phaser.Scene {
             soundKey: SOUNDS_KEYS.BUTTON
         })
 
+        const settinBtn = this.add.image(centerX + 50, designHeight / 2 + playBtn.displayHeight + 20, ATLAS_KEYS.MENU, 'btn_container').setDepth(1).setScale(0.5).setVisible(false).setInteractive();
+
+        const settingText = this.add.text(
+            settinBtn.x,
+            settinBtn.y,
+            'SETTINGS',
+            {
+                fontFamily: 'Arial',
+                fontSize: '64px',
+                color: '#fff',
+                fontStyle: 'bold',
+                align: 'center'
+            }
+        ).setOrigin(0.5).setDepth(2).setVisible(false);
+
+        addButtonEffect(this, settinBtn, {
+            text: settingText,
+            pressedFontSize: 56,
+            soundKey: SOUNDS_KEYS.BUTTON
+        })
+
+
         const openMenu = this.add.zone(300, 540, 330, 150,)
           .setRotation(Phaser.Math.DegToRad(8))
           .setInteractive({ useHandCursor: true });
@@ -66,7 +88,17 @@ export class MainScene extends Phaser.Scene {
         openMenu.on('pointerdown', () => {
             playBtn.setVisible(true);
             playText.setVisible(true);
+            settinBtn.setVisible(true);
+            settingText.setVisible(true);
             shine.setVisible(false);
+        });
+
+        settinBtn.on('pointerdown', () => {
+            lightVibration();
+            const mainScene = this.scene.get(SCENE_KEYS)                                                       
+            this.cameras.main.filters.internal.addBlur(0, 2, 2, 1);
+            this.scene.pause();
+            this.scene.launch(SCENE_KEYS.SETTING)
         })
 
         if(!this.textures.exists('menuShine')) {
