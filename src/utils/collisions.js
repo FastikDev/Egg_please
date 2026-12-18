@@ -1,6 +1,7 @@
 import { handleEnergy, damageEgg, handleDead } from "./damage.js";
 import { lightVibration, successVibration } from "./haptic.js";
 import { teleport } from "./teleport.js";
+import { playSound } from './soundManager.js';
 
 export const handleWallCollision = (player, stoneSound, teleportSound) => {
         player.scene.matter.world.on('collisionstart', (event) => {
@@ -11,7 +12,7 @@ export const handleWallCollision = (player, stoneSound, teleportSound) => {
                 const isWall = bodyA.label === 'wall' || bodyB.label === 'wall';
 
                 if (!isPlayer || !isWall) return;
-                player.scene.sound.play(stoneSound);
+                playSound(player.scene, stoneSound);
 
                 const { x, y } = collision.normal;
 

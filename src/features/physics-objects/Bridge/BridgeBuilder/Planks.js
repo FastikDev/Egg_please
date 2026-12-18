@@ -1,3 +1,5 @@
+import { getSettings } from "../../../../utils/gameSettings";
+
 export class Planks {
     constructor(scene, config, atlas, soundKey, offseetY) {
         this.scene = scene;
@@ -35,7 +37,7 @@ export class Planks {
 
             plank.rollSound = this.scene.sound.add(this.soundKey, {
                 loop: true,
-                volume: 0.6
+                volume: 0.6 * getSettings().soundVolume
             })
 
             return plank;

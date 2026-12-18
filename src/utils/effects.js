@@ -1,4 +1,5 @@
 import { ATLAS_KEYS, SOUNDS_KEYS } from "../common/assets";
+import { playSound } from "./soundManager";
 
 const DESIGN_HEIGHT = 900;
 const getDesignSize = (scene) => {
@@ -12,7 +13,7 @@ const getDesignSize = (scene) => {
 }
 
 export const revealEggTransmition = (scene) => {
-    scene.sound.play(SOUNDS_KEYS.TRANSITION)
+    playSound(scene, SOUNDS_KEYS.TRANSITION)
     const { width, height, centerX, centerY } = getDesignSize(scene);
 
     const egg = scene.make.image({

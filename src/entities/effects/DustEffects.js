@@ -1,5 +1,5 @@
 import { ATLAS_KEYS, SOUNDS_KEYS } from "../../common/assets";
-import { ANIMATIONS } from '../../config/animationConfig.js';
+import { playSound } from "../../utils/soundManager.JS";
 
 export class DustEffects {
     constructor(scene, player, animations) {
@@ -119,7 +119,7 @@ export class DustEffects {
 
         this.speedDust.setVisible(true).play(this.animations.speed_dust.key, true);
 
-        this.scene.sound.play(SOUNDS_KEYS.SPEED)
+        playSound(this.scene, SOUNDS_KEYS.SPEED)
     }
 
     stopSpeedDust() {
@@ -145,7 +145,7 @@ export class DustEffects {
             this.sprite.y + this.sprite.displayHeight * 0.4
         ).setVisible(true).setFlipX(this.sprite.body.velocity.x < 0).play(this.animations.lend_dust.key, true);
 
-        this.scene.sound.play(SOUNDS_KEYS.LANDING)
+        playSound(this.scene, SOUNDS_KEYS.LANDING)
     }
 
     destroy() {

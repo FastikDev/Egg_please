@@ -1,3 +1,5 @@
+import { playSound } from "../../utils/soundManager.JS";
+
 export default class Heart {
     constructor(scene, animations, atlas, sound) {
         this.scene = scene;
@@ -46,6 +48,6 @@ export default class Heart {
   if (!heart) return;
 
   heart.play(this.animations, true);
-  this.scene.sound.play(this.sound);
+  playSound(this.scene, this.sound);
 }
 }

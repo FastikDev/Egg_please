@@ -5,6 +5,7 @@ import { revealEggTransmition } from '../utils/effects.js';
 import { addButtonEffect } from '../utils/buttonAnimation.js';
 import { setupAdaptiveCamera } from '../utils/adapriveCamera.js';
 import { lightVibration } from '../utils/haptic.js';
+import { getSettings } from '../utils/gameSettings.js';
 
 export class MainScene extends Phaser.Scene {
     constructor () {
@@ -18,10 +19,10 @@ export class MainScene extends Phaser.Scene {
   }
 
     create () {
-        this.menuMusic = this.sound.add(SOUNDS_KEYS.MENU), {
+        this.menuMusic = this.sound.add(SOUNDS_KEYS.MENU, {
             loop: true,
-            volume: 0.4
-        };
+            volume: 0.4 * getSettings().musicVolume
+        });
 
         this.menuMusic.play();
 
@@ -95,7 +96,7 @@ export class MainScene extends Phaser.Scene {
 
         settinBtn.on('pointerdown', () => {
             lightVibration();
-            const mainScene = this.scene.get(SCENE_KEYS)                                                       
+                                                                  
             this.cameras.main.filters.internal.addBlur(0, 2, 2, 1);
             this.scene.pause();
             this.scene.launch(SCENE_KEYS.SETTING)

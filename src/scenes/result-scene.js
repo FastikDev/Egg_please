@@ -7,6 +7,7 @@ import { revealEggTransmition } from '../utils/effects.js';
 import { createCoinUi } from '../features/gameUi/coinUi.js';
 import { setupAdaptiveCamera } from '../utils/adapriveCamera.js';
 import { lightVibration } from '../utils/haptic.js';
+import { playSound } from '../utils/soundManager.js';
 
 export class ResultScene extends Phaser.Scene {
     constructor() {
@@ -116,7 +117,7 @@ export class ResultScene extends Phaser.Scene {
     }
 
     playResultSound() {
-        this.sound.play(this.config.sound);
+        playSound(this, this.config.sound);
     }
 
     handleHome() {

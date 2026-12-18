@@ -10,6 +10,7 @@ import { revealEggTransmition } from '../utils/effects.js';
 import { LEVELS_CONFIG } from '../config/levelsConfig.js';
 import { ANIMATIONS } from '../config/animationConfig.js';
 import { SOUNDS_KEYS } from '../common/assets.js';
+import { getSettings } from '../utils/gameSettings.js';
 
 export class GameScene extends Phaser.Scene {
   constructor() {
@@ -31,10 +32,10 @@ export class GameScene extends Phaser.Scene {
     const levelConfig = LEVELS_CONFIG.find(({ levelKey }) => levelKey === this.levelKey);
 
     if (!this.sound.get(SOUNDS_KEYS.GAME)) {
-      this.gameMusic = this.sound.add(SOUNDS_KEYS.GAME), {
+      this.gameMusic = this.sound.add(SOUNDS_KEYS.GAME, {
         loop: true,
-        volume: 0.3
-      }
+        volume: 0.3 * getSettings().musicVolume
+      })
 
       this.gameMusic.play();
   }

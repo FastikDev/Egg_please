@@ -2,6 +2,7 @@ import Phaser from '../lib/phaser.js'
 import { SOUNDS_KEYS } from '../common/assets.js'
 import { ANIMATIONS } from '../config/animationConfig.js'
 import { heavyVibration } from './haptic.js';
+import { playSound } from './soundManager.js';
 
 export const handleEnergy = (player, collision) => {
     const { x, y } = player.sprite.body.velocity;
@@ -38,7 +39,7 @@ export const handleDead = (player) => {
     player.sprite.setStatic(true)
 
     player.sprite.play(ANIMATIONS.death.key, true);
-    player.scene.sound.play(SOUNDS_KEYS.DEATH)
+    playSound(player.scene, SOUNDS_KEYS.DEATH)
 
     if (player.sprite.frame.name === 'egg_5') {
         player.sprite.setPosition(

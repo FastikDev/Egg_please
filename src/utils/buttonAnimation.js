@@ -1,3 +1,5 @@
+import { playSound } from "./soundManager";
+
 export const addButtonEffect = (
     scene,
     button,
@@ -45,7 +47,7 @@ export const addButtonEffect = (
         originalY = button.y;
 
         if (soundKey) {
-            scene.sound.play(soundKey)
+            playSound(scene, soundKey)
         }
 
         scene.tweens.killTweensOf(button);

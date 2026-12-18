@@ -1,4 +1,5 @@
 import { ATLAS_KEYS, SOUNDS_KEYS } from "../../common/assets.js";
+import { playSound } from "../../utils/soundManager.js";
 
 export class Coins {
     constructor(scene, animations, player, coinUi) {
@@ -49,7 +50,7 @@ export class Coins {
         coin.setPosition(coin.x, coin.y - 40);
         coin.anims.play(this.animations.coin.key, true);
         
-        this.scene.sound.play(SOUNDS_KEYS.COIN);
+        playSound(this.scene, SOUNDS_KEYS.COIN);
 
         coin.once('animationcomplete-coin_rotate', () => {
             coin.destroy()
