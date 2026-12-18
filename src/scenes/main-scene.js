@@ -42,7 +42,8 @@ export class MainScene extends Phaser.Scene {
             designWidth - 70,
             70,
             getSettings(),
-            ATLAS_KEYS.SETTING
+            ATLAS_KEYS.SETTING,
+            SOUNDS_KEYS.BUTTON
         )
 
         this.add.image(centerX, centerY, ASSETS_KEYS.MAINBACROUND)

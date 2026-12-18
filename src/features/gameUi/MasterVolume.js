@@ -1,4 +1,5 @@
 import { updateSettings } from "../../utils/gameSettings";
+import { playSound } from '../../utils/soundManager.js';
 
 const VOLUME_STATES = [
     { name: 'full', volume: 1 },
@@ -8,7 +9,7 @@ const VOLUME_STATES = [
 ];
 
 export class MasterVolume {
-    constructor(scene, x, y, settings, atlas) {
+    constructor(scene, x, y, settings, atlas, soundKey) {
         this.scene = scene;
         this.atlas = atlas;
 
@@ -29,6 +30,7 @@ export class MasterVolume {
         this.applyVolume(settings.masterVolume);
 
         this.icon.on('pointerdown', () => {
+            playSound(scene, soundKey);
             this.nextState();
         })
     }
