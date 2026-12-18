@@ -1,6 +1,7 @@
 import Phaser from '../lib/phaser.js';
 import { SCENE_KEYS } from '../common/scene-keys.js';
 import { SOUNDS_KEYS, ASSETS_KEYS, ATLAS_KEYS } from '../common/assets.js';
+import { MasterVolume } from '../features/gameUi/MasterVolume.js';
 import { revealEggTransmition } from '../utils/effects.js';
 import { addButtonEffect } from '../utils/buttonAnimation.js';
 import { setupAdaptiveCamera } from '../utils/adapriveCamera.js';
@@ -35,6 +36,14 @@ export class MainScene extends Phaser.Scene {
 
         const centerX = designWidth / 2;
         const centerY = designHeight / 2;
+
+        this.masterVolume = new MasterVolume(
+            this,
+            designWidth - 70,
+            70,
+            getSettings(),
+            ATLAS_KEYS.SETTING
+        )
 
         this.add.image(centerX, centerY, ASSETS_KEYS.MAINBACROUND)
         .setDisplaySize(designWidth, designHeight);

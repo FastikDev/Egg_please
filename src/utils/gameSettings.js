@@ -1,6 +1,7 @@
 const STORAGE_KEY = 'egg-please-settings';
 
 const DEFAULT_SETTINGS = {
+    masterVolume: 1,
     musicVolume: 1,
     soundVolume: 1,
     hapticEnabled: true,

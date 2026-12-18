@@ -1,21 +1,21 @@
 
 {
   "frames": {
-    "icon_music_full": {
+    "icon_sound_full": {
       "frame": { "x": 429, "y": 480, "w": 138, "h": 106 },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": { "x": 0, "y": 0, "w": 138, "h": 106 },
       "sourceSize": { "w": 138, "h": 106 }
     },
-    "icon_music_light": {
+    "icon_sound_light": {
       "frame": { "x": 549, "y": 1208, "w": 121, "h": 100 },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": { "x": 0, "y": 0, "w": 121, "h": 100 },
       "sourceSize": { "w": 121, "h": 100 }
     },
-    "icon_music_medium": {
+    "icon_sound_medium": {
       "frame": { "x": 549, "y": 881, "w": 126, "h": 100 },
       "rotated": false,
       "trimmed": false,

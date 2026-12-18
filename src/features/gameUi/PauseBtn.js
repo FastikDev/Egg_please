@@ -1,4 +1,5 @@
 import { addButtonEffect } from "../../utils/buttonAnimation.js";
+import { lightVibration } from "../../utils/haptic.js";
 
 export class PauseBtn {
     constructor(scene, atlas, sound) {
@@ -30,8 +31,11 @@ export class PauseBtn {
     })
 
     this.pauseBtn.on('pointerdown', () => {
+      console.log('pause')
       lightVibration();
         this.isPaused =! this.isPaused;
+
+        console.log('isPaused', this.isPaused)
 
       if (this.isPaused) {
         this.scene.matter.world.pause();

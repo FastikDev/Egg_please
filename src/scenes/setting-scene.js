@@ -22,6 +22,8 @@ export class SettingsScene extends Phaser.Scene {
         this.isSoundOff = setting.soundVolume === 0;
         this.isHapticOff = !setting.hapticEnabled;
 
+        this.draftSetting = { ...setting };
+
         const { width, height } = this.scale;
         const designHeight = 900;
         const designWidth = designHeight * (width / height);
@@ -59,6 +61,8 @@ export class SettingsScene extends Phaser.Scene {
         this.replaceBtn = this.add.image(this.centerX + 150, this.hapticTumbler.y + 150, ATLAS_KEYS.SETTING, 'ui_btn_replace').setScale(0.8).setInteractive();
 
         this.doneBtn.on('pointerdown', () => {
+            updateSettings(this.draftSetting);
+            this.applyMusicVolume(this.draftSetting.musicVolume)
             this.closeSettings();
         })
 
@@ -111,20 +115,13 @@ export class SettingsScene extends Phaser.Scene {
 
             switch(type) {
             case 'music':
-                const setting = updateSettings({
-                    musicVolume: this.isMusicOff ? 0 : 1
-                });
-                this.applyMusicVolume(setting.musicVolume)
+                this.draftSetting.musicVolume = this.isMusicOff ? 0 : 1;
                 break;
             case 'sound':
-                updateSettings({
-                    soundVolume: this.isSoundOff ? 0 : 1
-                });
+                this.draftSetting.soundVolume = this.isSoundOff ? 0 : 1;
                 break;
             case 'haptic':
-                updateSettings({
-                    hapticEnabled: !this.isHapticOff
-                });
+                this.draftSetting.hapticEnabled = !this.isHapticOff;
                 break;
         }
         });
