@@ -49,16 +49,19 @@ export class VolumeSlider {
         const left = this.x - this.width / 2;
         const fillWidth = this.width * this.value;
         const knobX = left + fillWidth;
+        const backgroundWidth = this.width + 20;
+        const backgroundLeft = this.x - backgroundWidth / 2;
+        const backgroundHeight = this.trackHeight + 10
 
         this.graphics.clear();
 
         this.graphics.fillStyle(0x79502C, 1);
         this.graphics.fillRoundedRect(
-            left,
-            this.y - this.trackHeight / 2,
-            this.width,
-            this.trackHeight,
-            this.trackHeight / 2
+            backgroundLeft,
+            this.y - backgroundHeight / 2,
+            backgroundWidth,
+            backgroundHeight,
+            backgroundHeight / 2
         );
 
         if (fillWidth > 0) {

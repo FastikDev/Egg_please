@@ -34,7 +34,7 @@ export class SettingsScene extends Phaser.Scene {
         this.centerX = (designWidth / 2) + 50;
 
         setupAdaptiveCamera(this);
-        this.head = this.add.image(this.centerX, 150, ATLAS_KEYS.SETTING, 'setting_head').setOrigin(0.5);
+        this.head = this.add.image(this.centerX, 135, ATLAS_KEYS.SETTING, 'setting_head').setOrigin(0.5);
         
         this.musicTumbler = this.createTumpbler(
             'music',
@@ -43,24 +43,24 @@ export class SettingsScene extends Phaser.Scene {
 
         this.musicSlider = this.createVolumeSlider(
             'music',
-            this.musicTumbler.y + 80,
+            this.musicTumbler.y + 85,
             setting.musicVolume
         )
 
         this.soundTumbler = this.createTumpbler(
             'sound',
-            this.musicTumbler.y + 150
+            this.musicTumbler.y + 170
         );
 
         this.soundSlider = this.createVolumeSlider(
             'sound',
-            this.soundTumbler.y + 80,
+            this.soundTumbler.y + 85,
             setting.soundVolume
         )
 
         this.hapticTumbler = this.createTumpbler(
             'haptic',
-            this.soundTumbler.y + 150
+            this.soundTumbler.y + 170
         );
 
         this.backBtn = this.add.image(60, 20, ATLAS_KEYS.SETTING, 'ui_btn_back')
@@ -75,8 +75,8 @@ export class SettingsScene extends Phaser.Scene {
             this.scene.resume(SCENE_KEYS.MAIN_SCENE);
         });
 
-        this.doneBtn = this.add.image(this.centerX - 150, this.hapticTumbler.y + 150, ATLAS_KEYS.SETTING, 'ui_btn_done').setScale(0.8).setInteractive();
-        this.replaceBtn = this.add.image(this.centerX + 150, this.hapticTumbler.y + 150, ATLAS_KEYS.SETTING, 'ui_btn_replace').setScale(0.8).setInteractive();
+        this.doneBtn = this.add.image(this.centerX - 150, this.hapticTumbler.y + 110, ATLAS_KEYS.SETTING, 'ui_btn_done').setScale(0.8).setInteractive();
+        this.replaceBtn = this.add.image(this.centerX + 150, this.hapticTumbler.y + 110, ATLAS_KEYS.SETTING, 'ui_btn_replace').setScale(0.8).setInteractive();
 
         this.doneBtn.on('pointerdown', () => {
             updateSettings(this.draftSetting);
@@ -126,7 +126,7 @@ export class SettingsScene extends Phaser.Scene {
             this,
             this.centerX,
             y,
-            280,
+            340,
             initialValue,
             (value) => {
                 this.draftSetting[`${type}Volume`] = value;
